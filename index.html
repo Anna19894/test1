@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Какой урок Кришны поможет вам в творчестве?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 18px;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #1e3a8a, #3730a3, #581c87, #7c2d12, #be123c, #7c2d12, #581c87, #3730a3);
+            background-size: 600% 600%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 25%; }
+            50% { background-position: 100% 75%; }
+            75% { background-position: 0% 75%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.8), rgba(255, 165, 0, 0.4));
+            border-radius: 50% 0;
+            transform: rotate(45deg);
+            animation: float 15s infinite linear;
+        }
+
+        .petal:nth-child(2n) {
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2));
+            animation-duration: 18s;
+        }
+
+        .petal:nth-child(3n) {
+            background: radial-gradient(ellipse at center, rgba(138, 43, 226, 0.7), rgba(75, 0, 130, 0.3));
+            animation-duration: 20s;
+        }
+
+        .petal:nth-child(4n) {
+            background: radial-gradient(ellipse at center, rgba(255, 20, 147, 0.7), rgba(255, 105, 180, 0.3));
+            animation-duration: 16s;
+            width: 18px;
+            height: 18px;
+        }
+
+        .petal:nth-child(5n) {
+            background: radial-gradient(ellipse at center, rgba(0, 255, 255, 0.6), rgba(0, 191, 255, 0.3));
+            animation-duration: 22s;
+            width: 25px;
+            height: 25px;
+        }
+
+        .petal:nth-child(6n) {
+            background: radial-gradient(ellipse at center, rgba(50, 205, 50, 0.7), rgba(34, 139, 34, 0.4));
+            animation-duration: 19s;
+            width: 15px;
+            height: 15px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0px) rotate(45deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(75vh) translateX(30px) rotate(135deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-20px) rotate(225deg);
+            }
+            75% {
+                transform: translateY(25vh) translateX(40px) rotate(315deg);
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(-10px) rotate(405deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .test-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .copyright {
+            font-size: 16px;
+            color: rgba(255, 215, 0, 0.9);
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            letter-spacing: 0.5px;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #fff;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover {
+            border-color: rgba(255, 215, 0, 0.8);
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .option.selected {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1e3a8a;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            font-family: 'Crimson Text', Georgia, serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlide 0.5s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .result-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .result-description {
+            color: #fff;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-techniques {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .result-techniques h4 {
+            color: #ffd700;
+            font-size: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .technique-list {
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .technique-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .technique-list li::before {
+            content: '🕉️';
+            position: absolute;
+            left: -0.5rem;
+        }
+
+        .result-copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: 14px;
+            color: rgba(255, 215, 0, 0.8);
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .question-counter {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .test-card {
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .title {
+                font-size: 20px;
+                margin-bottom: 0.8rem;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 0.8rem;
+            }
+            
+            .question-text {
+                font-size: 18px;
+                margin-bottom: 1rem;
+            }
+
+            .copyright {
+                font-size: 13px;
+            }
+
+            .option {
+                padding: 1rem;
+                font-size: 16px;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 16px;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .result-title {
+                font-size: 22px;
+            }
+
+            .result-description {
+                font-size: 16px;
+            }
+
+            .petal {
+                width: 15px;
+                height: 15px;
+            }
+
+            .petal:nth-child(4n) {
+                width: 12px;
+                height: 12px;
+            }
+
+            .petal:nth-child(5n) {
+                width: 18px;
+                height: 18px;
+            }
+
+            .petal:nth-child(6n) {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0.5rem;
+            }
+            
+            .test-card {
+                padding: 1.2rem;
+                border-radius: 15px;
+            }
+            
+            .title {
+                font-size: 18px;
+                line-height: 1.2;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .copyright {
+                font-size: 12px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+
+            .option {
+                padding: 0.8rem;
+                font-size: 15px;
+                border-radius: 10px;
+            }
+
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 15px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+
+            .result-title {
+                font-size: 20px;
+            }
+
+            .result-description {
+                font-size: 15px;
+            }
+
+            .technique-list li {
+                font-size: 14px;
+            }
+
+            body {
+                background: linear-gradient(45deg, #1e3a8a, #3730a3, #581c87, #7c2d12, #be123c, #7c2d12, #581c87, #3730a3);
+                background-size: 800% 800%;
+                animation: gradientShift 6s ease infinite;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-petals" id="petals"></div>
+    
+    <div class="container">
+        <div class="test-card">
+            <div class="header">
+                <h1 class="title">🕉️ Какой урок Кришны поможет вам в творчестве?</h1>
+                <p class="subtitle">Откройте свой путь к мастерству через древнюю мудрость</p>
+                <p class="copyright">📅 25.08.2025 © Вязать здорово 🔮 Магия узора</p>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div id="testContent">
+                <!-- Вопросы будут добавлены динамически -->
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="nextBtn" onclick="nextQuestion()">Далее</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal для результатов -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="resultContent"></div>
+            <div class="controls">
+                <button class="btn" onclick="restartTest()">Пройти тест заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                text: "Когда вы начинаете новый проект по вязанию, что для вас важнее всего?",
+                options: [
+                    { text: "Получить удовольствие от самого процесса вязания", type: "action" },
+                    { text: "Регулярно практиковаться и совершенствовать технику", type: "patience" },
+                    { text: "Создать спокойную атмосферу для работы", type: "discipline" },
+                    { text: "Достичь идеального результата", type: "perfection" }
+                ]
+            },
+            {
+                text: "Как вы реагируете, когда допускаете ошибку в вязании?",
+                options: [
+                    { text: "Принимаю ошибку как часть творческого процесса", type: "action" },
+                    { text: "Терпеливо исправляю и учусь на ошибке", type: "patience" },
+                    { text: "Анализирую причину ошибки для самоконтроля", type: "discipline" },
+                    { text: "Стремлюсь понять принцип, чтобы избежать повтора", type: "perfection" }
+                ]
+            },
+            {
+                text: "Какой подход к освоению новых техник вам ближе?",
+                options: [
+                    { text: "Экспериментирую и получаю радость от открытий", type: "action" },
+                    { text: "Ежедневно отрабатываю базовые движения", type: "patience" },
+                    { text: "Создаю четкий план и следую ему", type: "discipline" },
+                    { text: "Изучаю принципы перед практикой", type: "perfection" }
+                ]
+            },
+            {
+                text: "Что вдохновляет вас больше всего в вязании?",
+                options: [
+                    { text: "Медитативное состояние во время работы", type: "action" },
+                    { text: "Постепенное совершенствование мастерства", type: "patience" },
+                    { text: "Порядок и организованность процесса", type: "discipline" },
+                    { text: "Понимание глубинных принципов ремесла", type: "perfection" }
+                ]
+            },
+            {
+                text: "Как вы выбираете пряжу для нового проекта?",
+                options: [
+                    { text: "Выбираю то, что интуитивно нравится", type: "action" },
+                    { text: "Учитываю свой текущий уровень мастерства", type: "patience" },
+                    { text: "Тщательно планирую сочетание с инструментами", type: "discipline" },
+                    { text: "Изучаю свойства материала и его назначение", type: "perfection" }
+                ]
+            }
+        ];
+
+        const results = {
+            action: {
+                title: "Урок бескорыстного действия",
+                description: "Кришна учил принципу 'ниришкама карма' - действию без привязанности к результату. Вы интуитивно понимаете этот принцип и находите радость в самом процессе творчества.",
+                advice: "Продолжайте наслаждаться каждой петлей! Ваша способность жить настоящим моментом - это дар, который делает ваши изделия особенными.",
+                techniques: [
+                    "Медитативное вязание с концентрацией на дыхании",
+                    "Техника 'одна петля - один вдох'",
+                    "Создание изделий без заранее заданного плана",
+                    "Использование интуитивного выбора цветов"
+                ]
+            },
+            patience: {
+                title: "Урок терпения и постоянства",
+                description: "Кришна подчеркивал, что истинное мастерство приходит через регулярную практику и терпение. Вы понимаете ценность постепенного развития.",
+                advice: "Ваша настойчивость - ключ к великому мастерству. Продолжайте ежедневную практику, и вы достигнете невероятных высот!",
+                techniques: [
+                    "Ежедневная 15-минутная отработка базовых техник",
+                    "Постепенное усложнение узоров",
+                    "Ведение дневника прогресса",
+                    "Изучение одной новой техники в месяц"
+                ]
+            },
+            discipline: {
+                title: "Урок внутренней дисциплины",
+                description: "Кришна учил важности самоконтроля и внутренней дисциплины. Вы создаете гармоничное пространство для творчества и поддерживаете порядок во всем.",
+                advice: "Ваша организованность создает основу для высокого мастерства. Используйте свою дисциплину для создания священного пространства творчества.",
+                techniques: [
+                    "Создание ритуала перед началом вязания",
+                    "Организация материалов по системе",
+                    "Вязание в определенное время дня",
+                    "Поддержание чистоты рабочего места"
+                ]
+            },
+            perfection: {
+                title: "Урок понимания принципов",
+                description: "Кришна был величайшим учителем, который объяснил глубинные принципы. Вы стремитесь понять суть каждой техники и найти совершенство через знание.",
+                advice: "Ваше стремление к пониманию ведет к истинному мастерству. Продолжайте изучать принципы - это путь к созданию совершенных изделий.",
+                techniques: [
+                    "Анализ структуры узоров перед началом",
+                    "Изучение теории цвета и композиции",
+                    "Понимание свойств различных материалов",
+                    "Создание собственных схем и узоров"
+                ]
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = { action: 0, patience: 0, discipline: 0, perfection: 0 };
+        let selectedAnswer = null;
+
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+            for (let i = 0; i < 35; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.animationDuration = (15 + Math.random() * 8) + 's';
+                
+                // Случайный поворот для разнообразия
+                const randomRotation = Math.random() * 360;
+                petal.style.setProperty('--random-rotation', randomRotation + 'deg');
+                
+                petalsContainer.appendChild(petal);
+            }
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            const content = document.getElementById('testContent');
+            
+            content.innerHTML = `
+                <div class="question-counter">Вопрос ${currentQuestion + 1} из ${questions.length}</div>
+                <div class="question">
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectAnswer(${index}, '${option.type}')">
+                                ${option.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            updateProgress();
+            selectedAnswer = null;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function selectAnswer(index, type) {
+            // Удаляем предыдущий выбор
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Добавляем выбор к текущему варианту
+            document.querySelectorAll('.option')[index].classList.add('selected');
+            
+            selectedAnswer = type;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (!selectedAnswer) return;
+
+            answers[selectedAnswer]++;
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function showResult() {
+            const maxScore = Math.max(...Object.values(answers));
+            const resultType = Object.keys(answers).find(key => answers[key] === maxScore);
+            const result = results[resultType];
+
+            const resultContent = document.getElementById('resultContent');
+            resultContent.innerHTML = `
+                <h2 class="result-title">${result.title}</h2>
+                <div class="result-description">${result.description}</div>
+                <div class="result-description"><strong>Совет от Кришны:</strong> ${result.advice}</div>
+                <div class="result-techniques">
+                    <h4>🧶 Рекомендуемые техники для вас:</h4>
+                    <ul class="technique-list">
+                        ${result.techniques.map(technique => `<li>${technique}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="result-copyright">📅 25.08.2025 © Вязать здорово 🔮 Магия узора</div>
+            `;
+
+            document.getElementById('resultModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('show');
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = { action: 0, patience: 0, discipline: 0, perfection: 0 };
+            selectedAnswer = null;
+            closeModal();
+            showQuestion();
+        }
+
+        // Закрытие модального окна по клику вне его
+        document.getElementById('resultModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            createPetals();
+            showQuestion();
+        });
+    </script>
+</body>
+</html>
